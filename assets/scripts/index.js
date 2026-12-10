@@ -1,37 +1,6 @@
-/**
- * @typedef Surah
- * @type {object}
- * @property {string} name the surah name
- * @property {number} index the surah number in order of the Mushaf (1-114)
- */
+import { getAllSurahs, getRandomSurah } from './surahs.js';
 
-async function fetchAllSurahs() {
-  const res = await fetch("https://quranapi.pages.dev/api/surah.json");
-  return res.json()
-}
-
-function getRandomSurah(surahsArray) {
-  const randomIndex = Math.floor(Math.random() * 114); // there are 114 surahs
-
-  const {
-    surahName,
-    // surahNameTranslation,
-    // surahNameArabic,
-    // surahNameArabicLong,
-    // ...rest
-  } = surahsArray[randomIndex];
-
-  return {
-    index: randomIndex + 1,
-    name: surahName,
-    // nameTranslation: surahNameTranslation,
-    // nameArabic: surahNameArabic,
-    // nameArabicLong: surahNameArabicLong,
-    // ...rest // revelationPlace, totalAyah
-  };
-}
-
-const surahs = await fetchAllSurahs();
+const surahs = await getAllSurahs();
 
 // DOM elements
 const surahNameSpan = document.getElementById("surah-name");
@@ -58,14 +27,9 @@ function handleAnswerSubmit(surahIndex) {
 function startQuiz() {
   resetState();
 
-  /** @type {Surah} */
   const randomSurah = getRandomSurah(surahs);
-  // console.log(`Surah : ${JSON.stringify(randomSurah)}`);
-  // console.log(`Surah ${randomSurah.index} : ${randomSurah.name}`);
-
   // inject surah name in the HTML page
   surahNameSpan.textContent = randomSurah.name;
-
   // submit-btn event listener get auto-removed after it runs once
   submitBtn.addEventListener("click", () => handleAnswerSubmit(randomSurah.index), { once: true });
 }
