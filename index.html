@@ -9,27 +9,35 @@
   <link rel="stylesheet" href="./assets/styles/index.css">
 </head>
 <body>
-  <div class="app">
+  <header>
     <h1>Quiz: Find Surah Number</h1>
-    <main class="quiz">
-      <div class="quiz-inner">
-        <p>
-          Number of the surah <span id="surah-name"><!-- surah name here --></span>?
-        </p>
-        <input
-          type="number" min="1" max="114"
-          id="answer-input"
-          class="answer-input"
-          aria-label="Answer Input"
-          placeholder="enter surah number"
-        >
-        <div class="btns">
-          <button id="submit-btn" class="btn">Submit</button>
-          <button id="next-btn" class="btn">Next Surah</button>
-        </div>
+  </header>
+
+  <main>
+    <div class="start-menu">
+      <label for="starting-surah">Choose the starting surah:</label>
+      <select id="starting-surah">
+        <!-- list of all surahs here -->
+      </select>
+    </div>
+    
+    <div class="quiz">
+      <p>
+        Number of the surah <span id="surah-name"><!-- surah name here --></span>?
+      </p>
+      <input
+        type="number" min="1" max="114"
+        id="answer-input"
+        class="answer-input"
+        aria-label="Answer Input"
+        placeholder="enter surah number"
+      >
+      <div class="btns">
+        <button id="submit-btn" class="btn">Submit</button>
+        <button id="next-btn" class="btn">Next Surah</button>
       </div>
-    </main>
-  </div>
+    </div>
+  </main>
 
   <script src="./assets/scripts/index.js" type="module"></script>
 </body>

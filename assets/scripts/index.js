@@ -3,10 +3,16 @@ import { getAllSurahs, getRandomSurah } from './surahs.js';
 const surahs = await getAllSurahs();
 
 // DOM elements
-const surahNameSpan = document.getElementById("surah-name");
-const answerInput = document.getElementById("answer-input");
-const submitBtn = document.getElementById("submit-btn");
-const nextBtn = document.getElementById("next-btn");
+const startingSurahSelect = document.getElementById('starting-surah');
+const surahNameSpan = document.getElementById('surah-name');
+const answerInput = document.getElementById('answer-input');
+const submitBtn = document.getElementById('submit-btn');
+const nextBtn = document.getElementById('next-btn');
+
+// initialize start menu
+startingSurahSelect.innerHTML = surahs.map(({ name, index }) => `
+  <option value='${index}'>${index} - ${name}</option>
+`).join('\n')
 
 function resetState() {
   submitBtn.style.display = "block";

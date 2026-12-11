@@ -21,31 +21,28 @@ html, body {
 
 body {
   display: flex;
+  flex-direction: column;
+  justify-content: center;
   text-align: center;
   font-family: sans-serif;
+  color: var(--c-gold);
   background-color: var(--c-black);
 }
 
 /* --- LAYOUT --- */
 
-.app {
-  margin: auto;
+main {
+  margin: 0 auto;
   padding: 1.5rem 1rem;
-  width: 90%;
-  max-width: 400px;
-  color: var(--c-gold);
-  background-color: var(--c-navy);
-  border-radius: 15px;
-}
-
-.quiz-inner {
-  margin: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 0.5rem;
   width: 80%;
+  max-width: 400px;
   font-size: 1.25rem;
+  background-color: var(--c-navy);
+  border-radius: 15px;
 }
 
 /* Typography */
@@ -99,7 +96,7 @@ h1 {
   background-color: var(--c-black);
 }
 
-#next-btn {
+.quiz, #next-btn {
   display: none;
 }
 
