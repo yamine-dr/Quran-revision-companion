@@ -15,10 +15,20 @@
 
   <main>
     <div class="start-menu">
-      <label for="starting-surah">Choose the starting surah:</label>
-      <select id="starting-surah">
-        <!-- list of all surahs here -->
-      </select>
+      <p>Choose the starting and ending surahs</p>
+      <div class="select-group">
+        <label for="starting-surah">Start:</label>
+        <select id="starting-surah">
+          <!-- list of all surahs here -->
+        </select>
+      </div>
+      <div class="select-group">
+        <label for="ending-surah">End:</label>
+        <select id="ending-surah">
+          <!-- list of all surahs here -->
+        </select>
+      </div>
+      <button id="start-submit-btn" class="btn">Submit</button>
     </div>
     
     <div class="quiz">
@@ -32,10 +42,8 @@
         aria-label="Answer Input"
         placeholder="enter surah number"
       >
-      <div class="btns">
-        <button id="submit-btn" class="btn">Submit</button>
-        <button id="next-btn" class="btn">Next Surah</button>
-      </div>
+      <button id="quiz-submit-btn" class="btn">Submit</button>
+      <button id="quiz-next-btn" class="btn">Next Surah</button>
     </div>
   </main>
 

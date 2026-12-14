@@ -31,24 +31,53 @@ body {
 
 /* --- LAYOUT --- */
 
+/* flexboxes */
+main, .start-menu, .select-group {
+  display: flex;
+}
+main, .start-menu {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* shared witdh */
+h1, main {
+  width: 85%;
+  max-width: 400px;
+}
+
 main {
   margin: 0 auto;
   padding: 1.5rem 1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
   gap: 0.5rem;
-  width: 80%;
   max-width: 400px;
   font-size: 1.25rem;
   background-color: var(--c-navy);
   border-radius: 15px;
 }
 
+.start-menu {
+  gap: 0.75rem;
+}
+
+.select-group {
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+  width: 100%;
+}
+
+select {
+  width: 75%;
+  min-width: 150px;
+  height: 2em;
+}
+
 /* Typography */
 
 h1 {
-  margin-bottom: 0.5rem;
+  margin: 0 auto 0.5rem;
 }
 
 #surah-name {
@@ -96,7 +125,8 @@ h1 {
   background-color: var(--c-black);
 }
 
-.quiz, #next-btn {
+/* hidden elements */
+.quiz, #quiz-next-btn {
   display: none;
 }
 

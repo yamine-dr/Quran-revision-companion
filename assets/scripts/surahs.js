@@ -6,7 +6,7 @@
  */
 
 async function fetchAllSurahs() {
-  const res = await fetch("https://quranapi.pages.dev/api/surah.json");
+  const res = await fetch('https://quranapi.pages.dev/api/surah.json');
   return res.json();
 }
 
@@ -15,9 +15,9 @@ async function fetchAllSurahs() {
  */
 async function getAllSurahs() {
   const surahs = await fetchAllSurahs();
-  return surahs.map((surah, i) => ({
-    name: surah.surahName,
-    index: i + 1
+  return surahs.map(({ surahName }, i) => ({
+    name: surahName,
+    index: i + 1,
   }))
 }
 
@@ -30,4 +30,6 @@ function getRandomSurah(surahsArray) {
   return surahsArray[randomIndex];
 }
 
-export { getAllSurahs, getRandomSurah }
+const allSurahs = await getAllSurahs();
+
+export { allSurahs, getRandomSurah }
