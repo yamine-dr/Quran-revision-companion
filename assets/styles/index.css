@@ -32,10 +32,10 @@ body {
 /* --- LAYOUT --- */
 
 /* flexboxes */
-main, .start-menu, .select-group {
+main, .quiz, .start-menu, .select-group {
   display: flex;
 }
-main, .start-menu {
+main, .quiz, .start-menu {
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -74,6 +74,11 @@ select {
   height: 2em;
 }
 
+.quiz {
+  width: 100%;
+  gap: 0.5em;
+}
+
 /* Typography */
 
 h1 {
@@ -93,6 +98,7 @@ h1 {
 
 .answer-input {
   padding: 0.3em;
+  width: 100%;
   text-align: center;
   color: var(--c-black);
   border: none;
@@ -125,9 +131,16 @@ h1 {
   background-color: var(--c-black);
 }
 
-/* hidden elements */
-.quiz, #quiz-next-btn {
+.hidden {
   display: none;
+}
+
+.bg-green {
+  background-color: green;
+}
+
+.bg-red {
+  background-color: red;
 }
 
 /* --- THEME --- */

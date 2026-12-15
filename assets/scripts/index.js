@@ -1,59 +1,86 @@
-import { allSurahs, getRandomSurah } from './surahs.js';
+import { allChapters, getChaptersShuffled } from './QuranChapters.js';
 
 /* --- DOM ELEMENTS --- */
 // start menu
-const startingSurahSelect = document.getElementById('starting-surah');
-const endingSurahSelect = document.getElementById('ending-surah');
+const startMenu = document.querySelector('.start-menu');
+const startChapterSelect = document.getElementById('start-surah');
+const endChapterSelect = document.getElementById('end-surah');
 const startSubmitBtn = document.getElementById('start-submit-btn');
-// quiz
-const surahNameSpan = document.getElementById('surah-name');
+// quiz menu
+const quizMenu = document.querySelector('.quiz');
+const quizCountEl = document.getElementById('quiz-count');
+const quizScoreEl = document.getElementById('quiz-score');
+const chapterNameSpan = document.getElementById('surah-name');
 const answerInput = document.getElementById('answer-input');
 const quizSubmitBtn = document.getElementById('quiz-submit-btn');
 const quizNextBtn = document.getElementById('quiz-next-btn');
 
-/* --- VARIABLES --- */
-let startingSurah, endingSurah;
+/* --- GLOBAL VARIABLES --- */
+let startChapter, endChapter, quizCurrentChapter;
+let quizChaptersShuffled = [];
+let quizScore = 0;
+let quizCounter = 0;
 
 /* --- FUNCTIONS --- */
-function resetState() {
-  quizSubmitBtn.style.display = "block";
-  quizNextBtn.style.display = "none";
-  
-  answerInput.value = "";
-  answerInput.style.backgroundColor = "#fff";
-}
+/** @param {HTMLElement} element */
+function hide(element) { element.classList.add("hidden"); }
 
-function handleAnswerSubmit(surahIndex) {
-  quizSubmitBtn.style.display = "none";
-  quizNextBtn.style.display = "block";
+/** @param {HTMLElement} element */
+function show(element) { element.classList.remove("hidden"); }
 
-  const isRightAnswer = Number(answerInput.value) === surahIndex;
-  answerInput.style.backgroundColor = isRightAnswer ? "green" : "red";
+function renderNextChapter() {
+  if (quizCounter === quizChaptersShuffled.length) {
+    // END OF QUIZ -> SHOW RESULTS
+  } else {
+    answerInput.classList.remove('bg-green', 'bg-red');
+    answerInput.value = '';
+
+    hide(quizNextBtn);
+    show(quizSubmitBtn);
+
+    quizCurrentChapter = quizChaptersShuffled[quizCounter];
+    quizCounter++;
+    // inject quiz count, score, and chapter name in the HTML page
+    quizCountEl.textContent = `${quizCounter}/${quizChaptersShuffled.length}`;
+    quizScoreEl.textContent = `${quizScore}/${quizChaptersShuffled.length}`;
+    chapterNameSpan.textContent = quizCurrentChapter.name;
+  }
 }
 
 function startQuiz() {
-  resetState();
-
-  const randomSurah = getRandomSurah(allSurahs);
-  // inject surah name in the HTML page
-  surahNameSpan.textContent = randomSurah.name;
-  // submit-btn event listener get auto-removed after it runs once
-  quizSubmitBtn.addEventListener("click", () => handleAnswerSubmit(randomSurah.index), { once: true });
+  hide(startMenu);
+  show(quizMenu);
+  renderNextChapter();
 }
 
 // initialize start menu
-startingSurahSelect.innerHTML = endingSurahSelect.innerHTML = allSurahs.map(({ name, index }) => `
+startChapterSelect.innerHTML = endChapterSelect.innerHTML = allChapters.map(({ name, index }) => `
   <option value='${index}'>${index} - ${name}</option>
 `).join('\n')
 
 startSubmitBtn.addEventListener('click', () => {
-  startingSurah = allSurahs.find(({ index }) => index === Number(startingSurahSelect.value));
-  endingSurah = allSurahs.find(({ index }) => index === Number(endingSurahSelect.value));
-  console.log(startingSurah, endingSurah);
+  startChapter = allChapters.find(({ index }) => index === Number(startChapterSelect.value));
+  endChapter = allChapters.find(({ index }) => index === Number(endChapterSelect.value));
+  if (startChapter.index >= endChapter.index) alert('start surah must be before end surah');
+  else { // start quiz
+    quizChaptersShuffled = getChaptersShuffled(startChapter, endChapter);
+    startQuiz();
+  }
 })
 
-quizNextBtn.addEventListener("click", () => {
-  startQuiz();
+quizSubmitBtn.addEventListener("click", () => {
+  const isRightAnswer = Number(answerInput.value) === quizCurrentChapter.index;
+  if (isRightAnswer) {
+    quizScore++;
+    answerInput.classList.add('bg-green');
+  } else {
+    answerInput.classList.add('bg-red');
+  }
+
+  hide(quizSubmitBtn);
+  show(quizNextBtn);
 });
 
-// startQuiz();
+quizNextBtn.addEventListener("click", () => {
+  renderNextChapter();
+});

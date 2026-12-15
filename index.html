@@ -17,23 +17,27 @@
     <div class="start-menu">
       <p>Choose the starting and ending surahs</p>
       <div class="select-group">
-        <label for="starting-surah">Start:</label>
-        <select id="starting-surah">
+        <label for="start-surah">Start:</label>
+        <select id="start-surah">
           <!-- list of all surahs here -->
         </select>
       </div>
       <div class="select-group">
-        <label for="ending-surah">End:</label>
-        <select id="ending-surah">
+        <label for="end-surah">End:</label>
+        <select id="end-surah">
           <!-- list of all surahs here -->
         </select>
       </div>
       <button id="start-submit-btn" class="btn">Submit</button>
     </div>
     
-    <div class="quiz">
+    <div class="quiz hidden">
+      <div>
+        Surah <span id="quiz-count"><!-- quiz count here --></span>
+        - Score: <span id="quiz-score"><!-- quiz count here --></span>
+      </div>
       <p>
-        Number of the surah <span id="surah-name"><!-- surah name here --></span>?
+        Surah <span id="surah-name"><!-- surah name here --></span>
       </p>
       <input
         type="number" min="1" max="114"
