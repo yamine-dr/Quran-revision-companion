@@ -1,0 +1,14 @@
+{
+  "head_title": "Quran Quiz - Find Surah Number",
+  
+  "title": "Quiz: Find Surah Number",
+
+  "start-choose": "Choose the starting and ending surahs",
+  "start-start": "Start:",
+  "start-end": "End:",
+
+  "surah": "Sourate",
+  
+  "submit-btn": "Submit",
+  "next-btn": "Next Surah"
+}

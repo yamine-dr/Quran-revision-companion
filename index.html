@@ -3,42 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quran Quiz - Find Surah Number</title>
+  <title data-lang="head_title"></title>
   <!-- STYLING: 1) Tabler Icons CDN, 2) Local Styling -->
   <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.53.0/tabler-icons.min.css" integrity="sha512-9kXhCyVau6cVzI3bqTqQpq/Noh9rglow449v4clfwG7su6SlWcQDK6617CC/k9zyvJyHMN1cM4tVHDTdS0LNQw==" crossorigin="anonymous" referrerpolicy="no-referrer"> -->
   <link rel="stylesheet" href="./assets/styles/index.css">
 </head>
 <body>
   <header>
-    <h1>Quiz: Find Surah Number</h1>
+    <h1 data-lang="title"></h1>
   </header>
 
   <main>
     <div class="start-menu">
-      <p>Choose the starting and ending surahs</p>
+      <p data-lang="start-choose"></p>
       <div class="select-group">
-        <label for="start-surah">Start:</label>
+        <label for="start-surah" data-lang="start-start"></label>
         <select id="start-surah">
           <!-- list of all surahs here -->
         </select>
       </div>
       <div class="select-group">
-        <label for="end-surah">End:</label>
+        <label for="end-surah" data-lang="start-end"></label>
         <select id="end-surah">
           <!-- list of all surahs here -->
         </select>
       </div>
-      <button id="start-submit-btn" class="btn">Submit</button>
+      <button id="start-submit-btn" data-lang="submit-btn" class="btn">Submit</button>
     </div>
     
     <div class="quiz hidden">
       <div>
-        Surah <span id="quiz-count"><!-- quiz count here --></span>
-        - Score: <span id="quiz-score"><!-- quiz count here --></span>
+        <span data-lang="surah"></span> <span id="quiz-count"><!-- quiz count here --></span>
+        - Score = <span id="quiz-score"><!-- quiz count here --></span>
       </div>
       <p>
-        Surah <span id="surah-name"><!-- surah name here --></span>
+        <span data-lang="surah"></span> <span id="surah-name"><!-- surah name here --></span>
       </p>
+      <!-- TODO: translate input placeholder -->
       <input
         type="number" min="1" max="114"
         id="answer-input"
@@ -46,11 +47,12 @@
         aria-label="Answer Input"
         placeholder="enter surah number"
       >
-      <button id="quiz-submit-btn" class="btn">Submit</button>
-      <button id="quiz-next-btn" class="btn">Next Surah</button>
+      <button id="quiz-submit-btn" data-lang="submit-btn" class="btn"></button>
+      <button id="quiz-next-btn" data-lang="next-btn" class="btn"></button>
     </div>
   </main>
 
   <script src="./assets/scripts/index.js" type="module"></script>
+  <script src="./assets/scripts/lang.js" type="module"></script>
 </body>
 </html>
