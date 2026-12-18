@@ -20,40 +20,40 @@ html, body {
 }
 
 body {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  gap: 1.5em;
   text-align: center;
   font-family: sans-serif;
   color: var(--c-gold);
-  background-color: var(--c-black);
+  background-color: var(--c-navy);
 }
 
 /* --- LAYOUT --- */
 
 /* flexboxes */
-main, .quiz, .start-menu, .select-group {
+body, main, .quiz, .start-menu, .select-group, .lang {
   display: flex;
 }
-main, .quiz, .start-menu {
+body, main, .quiz, .start-menu, .lang {
   flex-direction: column;
   justify-content: center;
   align-items: center;
 }
 
 /* shared witdh */
-h1, main {
+header, main, .lang {
   width: 85%;
   max-width: 400px;
 }
+.start-menu, .quiz {
+  width: 100%;
+}
 
 main {
-  margin: 0 auto;
-  padding: 1.5rem 1rem;
+  padding: 1em;
   gap: 0.5rem;
   max-width: 400px;
   font-size: 1.25rem;
-  background-color: var(--c-navy);
+  background-color: var(--c-blue);
   border-radius: 15px;
 }
 
@@ -62,7 +62,7 @@ main {
 }
 
 .select-group {
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   gap: 0.5em;
   width: 100%;
@@ -79,11 +79,11 @@ select {
   gap: 0.5em;
 }
 
-/* Typography */
-
-h1 {
-  margin: 0 auto 0.5rem;
+.lang {
+  gap: 0.5em;
 }
+
+/* Typography */
 
 #surah-name {
   font-size: 1.1em;
@@ -117,14 +117,14 @@ h1 {
   background-color: var(--c-blue);
   border: 1px solid var(--c-gold);
   border-radius: 5px;
-  transition: transform 0.3s ease;
+  transition: transform 0.5s ease;
 }
 
 /* --- STATE --- */
 
 .btn:hover, .btn:focus {
   cursor: pointer;
-  transform: scale(1.1);
+  transform: scale(1.05);
 }
 
 .btn:active {

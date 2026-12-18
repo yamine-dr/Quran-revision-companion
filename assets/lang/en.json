@@ -7,8 +7,10 @@
   "start-start": "Start:",
   "start-end": "End:",
 
-  "surah": "Sourate",
+  "surah": "Surah",
   
   "submit-btn": "Submit",
-  "next-btn": "Next Surah"
+  "next-btn": "Next Surah",
+
+  "lang": "Language:"
 }

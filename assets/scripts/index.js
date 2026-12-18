@@ -28,6 +28,8 @@ function hide(element) { element.classList.add("hidden"); }
 /** @param {HTMLElement} element */
 function show(element) { element.classList.remove("hidden"); }
 
+function renderScore() { quizScoreEl.textContent = `${quizScore}/${quizChaptersShuffled.length}`; }
+
 function renderNextChapter() {
   if (quizCounter === quizChaptersShuffled.length) {
     // END OF QUIZ -> SHOW RESULTS
@@ -42,7 +44,7 @@ function renderNextChapter() {
     quizCounter++;
     // inject quiz count, score, and chapter name in the HTML page
     quizCountEl.textContent = `${quizCounter}/${quizChaptersShuffled.length}`;
-    quizScoreEl.textContent = `${quizScore}/${quizChaptersShuffled.length}`;
+    renderScore();
     chapterNameSpan.textContent = quizCurrentChapter.name;
   }
 }
@@ -72,6 +74,7 @@ quizSubmitBtn.addEventListener("click", () => {
   const isRightAnswer = Number(answerInput.value) === quizCurrentChapter.index;
   if (isRightAnswer) {
     quizScore++;
+    renderScore();
     answerInput.classList.add('bg-green');
   } else {
     answerInput.classList.add('bg-red');

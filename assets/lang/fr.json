@@ -3,12 +3,14 @@
   
   "title": "Quiz : Trouve le numéro des sourates",
 
-  "start-choose": "Choisi les sourates de début et de fin",
-  "start-start": "Début :",
-  "start-end": "Fin :",
+  "start-choose": "Choisis les sourates",
+  "start-start": "Début&nbsp;:",
+  "start-end": "Fin&nbsp;:",
 
   "surah": "Sourate",
   
   "submit-btn": "Suivant",
-  "next-btn": "Sourate suivante"
+  "next-btn": "Sourate suivante",
+
+  "lang": "Langue :"
 }

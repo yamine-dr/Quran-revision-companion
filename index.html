@@ -28,7 +28,7 @@
           <!-- list of all surahs here -->
         </select>
       </div>
-      <button id="start-submit-btn" data-lang="submit-btn" class="btn">Submit</button>
+      <button id="start-submit-btn" data-lang="submit-btn" class="btn"></button>
     </div>
     
     <div class="quiz hidden">
@@ -51,6 +51,14 @@
       <button id="quiz-next-btn" data-lang="next-btn" class="btn"></button>
     </div>
   </main>
+
+  <div class="lang">
+    <label for="lang-select" data-lang="lang"></label>
+    <select id="lang-select">
+      <option class="lang-select-option" value="fr">Français</option>
+      <option class="lang-select-option" value="en">English</option>
+    </select>
+  </div>
 
   <script src="./assets/scripts/index.js" type="module"></script>
   <script src="./assets/scripts/lang.js" type="module"></script>

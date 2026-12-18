@@ -1,6 +1,9 @@
-// set language preference
+const langSelectEl = document.getElementById("lang-select");
+
 function setLanguagePreference(lang) {
   localStorage.setItem('language', lang);
+  // select the right lang option
+  document.querySelector(`[value="${lang}"]`).selected = true;
 }
 
 // fetch language data
@@ -10,9 +13,9 @@ async function fetchLanguageData(lang) {
 }
 
 // update content based on selected language
-function updateContent(lang, langData) {
+function updateContentFromLang(lang, langData) {
   document.documentElement.setAttribute("lang", lang); // set <html> "lang" attribute
-  document.querySelectorAll('[data-lang]').forEach(element => {
+  document.querySelectorAll('[data-lang]').forEach((element) => {
     const key = element.getAttribute('data-lang');
     element.innerHTML = langData[key];
   });
@@ -22,11 +25,14 @@ function updateContent(lang, langData) {
 async function changeLanguage(lang) {
   setLanguagePreference(lang);
   const langData = await fetchLanguageData(lang);
-  updateContent(lang, langData);
+  updateContentFromLang(lang, langData);
 }
 
-// set language on page load
-window.addEventListener('DOMContentLoaded', async () => {
+// set language on page load ("fr" by default)
+window.addEventListener('DOMContentLoaded', () => {
   const preferredLang = localStorage.getItem("language") || "fr";
   changeLanguage(preferredLang);
 });
+
+// listen to language change
+langSelectEl.addEventListener('change', (e) => changeLanguage(e.target.value))
