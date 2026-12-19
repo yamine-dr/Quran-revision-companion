@@ -2,17 +2,14 @@ const langSelectEl = document.getElementById("lang-select");
 
 function setLanguagePreference(lang) {
   localStorage.setItem('language', lang);
-  // select the right lang option
-  document.querySelector(`[value="${lang}"]`).selected = true;
+  document.querySelector(`[value="${lang}"]`).selected = true; // select the right lang option
 }
 
-// fetch language data
 async function fetchLanguageData(lang) {
   const response = await fetch(`assets/lang/${lang}.json`);
   return response.json();
 }
 
-// update content based on selected language
 function updateContentFromLang(lang, langData) {
   document.documentElement.setAttribute("lang", lang); // set <html> "lang" attribute
   document.querySelectorAll('[data-lang]').forEach((element) => {
@@ -20,8 +17,6 @@ function updateContentFromLang(lang, langData) {
     element.innerHTML = langData[key];
   });
 }
-
-// change language
 async function changeLanguage(lang) {
   setLanguagePreference(lang);
   const langData = await fetchLanguageData(lang);

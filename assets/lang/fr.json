@@ -1,13 +1,15 @@
 {
   "head_title": "Quiz Quran - Trouve le numéro des sourates",
   
-  "title": "Quiz : Trouve le numéro des sourates",
+  "title": "Quiz : trouve le numéro des sourates",
 
   "start-choose": "Choisis les sourates",
   "start-start": "Début&nbsp;:",
   "start-end": "Fin&nbsp;:",
 
   "surah": "Sourate",
+
+  "answer-hint-text": "La bonne réponse est ",
   
   "submit-btn": "Suivant",
   "next-btn": "Sourate suivante",

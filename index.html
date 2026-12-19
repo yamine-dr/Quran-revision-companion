@@ -36,9 +36,11 @@
         <span data-lang="surah"></span> <span id="quiz-count"><!-- quiz count here --></span>
         - Score = <span id="quiz-score"><!-- quiz count here --></span>
       </div>
+      
       <p>
         <span data-lang="surah"></span> <span id="surah-name"><!-- surah name here --></span>
       </p>
+      
       <!-- TODO: translate input placeholder -->
       <input
         type="number" min="1" max="114"
@@ -47,18 +49,22 @@
         aria-label="Answer Input"
         placeholder="enter surah number"
       >
+      <small id="answer-hint-container" class="hidden">
+        <span data-lang="answer-hint-text"></span> <span id="answer-hint"><!-- correct surah number here --></span>
+      </small>
+
       <button id="quiz-submit-btn" data-lang="submit-btn" class="btn"></button>
       <button id="quiz-next-btn" data-lang="next-btn" class="btn"></button>
     </div>
   </main>
 
-  <div class="lang">
+  <footer>
     <label for="lang-select" data-lang="lang"></label>
     <select id="lang-select">
       <option class="lang-select-option" value="fr">Français</option>
       <option class="lang-select-option" value="en">English</option>
     </select>
-  </div>
+  </footer>
 
   <script src="./assets/scripts/index.js" type="module"></script>
   <script src="./assets/scripts/lang.js" type="module"></script>

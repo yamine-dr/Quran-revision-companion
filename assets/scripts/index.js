@@ -11,7 +11,11 @@ const quizMenu = document.querySelector('.quiz');
 const quizCountEl = document.getElementById('quiz-count');
 const quizScoreEl = document.getElementById('quiz-score');
 const chapterNameSpan = document.getElementById('surah-name');
+
 const answerInput = document.getElementById('answer-input');
+const answerHintContainer = document.getElementById('answer-hint-container');
+const answerHint = document.getElementById('answer-hint');
+
 const quizSubmitBtn = document.getElementById('quiz-submit-btn');
 const quizNextBtn = document.getElementById('quiz-next-btn');
 
@@ -32,10 +36,12 @@ function renderScore() { quizScoreEl.textContent = `${quizScore}/${quizChaptersS
 
 function renderNextChapter() {
   if (quizCounter === quizChaptersShuffled.length) {
-    // END OF QUIZ -> SHOW RESULTS
+    // TODO: END OF QUIZ -> SHOW RESULTS
   } else {
-    answerInput.classList.remove('bg-green', 'bg-red');
     answerInput.value = '';
+    answerInput.classList.remove('bg-green', 'bg-red');
+    
+    hide(answerHintContainer);
 
     hide(quizNextBtn);
     show(quizSubmitBtn);
@@ -73,11 +79,14 @@ startSubmitBtn.addEventListener('click', () => {
 quizSubmitBtn.addEventListener("click", () => {
   const isRightAnswer = Number(answerInput.value) === quizCurrentChapter.index;
   if (isRightAnswer) {
+    answerInput.classList.add('bg-green');
     quizScore++;
     renderScore();
-    answerInput.classList.add('bg-green');
   } else {
     answerInput.classList.add('bg-red');
+    
+    show(answerHintContainer);
+    answerHint.textContent = quizCurrentChapter.index;
   }
 
   hide(quizSubmitBtn);

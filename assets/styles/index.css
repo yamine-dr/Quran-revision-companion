@@ -30,17 +30,17 @@ body {
 /* --- LAYOUT --- */
 
 /* flexboxes */
-body, main, .quiz, .start-menu, .select-group, .lang {
+body, main, footer, .quiz, .start-menu, .select-group {
   display: flex;
 }
-body, main, .quiz, .start-menu, .lang {
+body, main, footer, .quiz, .start-menu {
   flex-direction: column;
   justify-content: center;
   align-items: center;
 }
 
 /* shared witdh */
-header, main, .lang {
+header, main, footer {
   width: 85%;
   max-width: 400px;
 }
@@ -79,19 +79,16 @@ select {
   gap: 0.5em;
 }
 
-.lang {
+footer {
   gap: 0.5em;
 }
 
 /* Typography */
-
-#surah-name {
-  font-size: 1.1em;
-  font-weight: bold;
+#surah-name, #answer-hint, .answer-input, .btn {
+  font-size: 1.125rem;
 }
-
-.answer-input, .btn {
-  font-size: 1.1rem;
+#surah-name, #answer-hint {
+  font-weight: bold;
 }
 
 /* --- MODULES --- */
