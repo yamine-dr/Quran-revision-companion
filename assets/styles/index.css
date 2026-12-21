@@ -30,10 +30,10 @@ body {
 /* --- LAYOUT --- */
 
 /* flexboxes */
-body, main, footer, .quiz, .start-menu, .select-group {
+body, main, footer, .quiz, .start-menu, .results, .select-group {
   display: flex;
 }
-body, main, footer, .quiz, .start-menu {
+body, main, footer, .quiz, .start-menu, .results {
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -44,28 +44,26 @@ header, main, footer {
   width: 85%;
   max-width: 400px;
 }
-.start-menu, .quiz {
+.start-menu, .select-group, .quiz, .results {
   width: 100%;
+}
+
+/* shared gap */
+.start-menu, .select-group, .quiz, .results, footer {
+  gap: 0.75rem;
 }
 
 main {
   padding: 1em;
-  gap: 0.5rem;
   max-width: 400px;
   font-size: 1.25rem;
   background-color: var(--c-blue);
   border-radius: 15px;
 }
 
-.start-menu {
-  gap: 0.75rem;
-}
-
 .select-group {
   justify-content: space-between;
   align-items: center;
-  gap: 0.5em;
-  width: 100%;
 }
 
 select {
@@ -74,13 +72,8 @@ select {
   height: 2em;
 }
 
-.quiz {
-  width: 100%;
-  gap: 0.5em;
-}
-
-footer {
-  gap: 0.5em;
+#results-mistakes-list {
+  list-style: none;
 }
 
 /* Typography */
@@ -132,12 +125,18 @@ footer {
   display: none;
 }
 
+/* colors */
+
 .bg-green {
   background-color: green;
 }
 
 .bg-red {
   background-color: red;
+}
+
+#results-mistakes-list {
+  color: red;
 }
 
 /* --- THEME --- */
