@@ -1,33 +1,45 @@
-const langSelectEl = document.getElementById("lang-select");
+const langSelectMenu = document.getElementById("lang-select");
 
+/**
+ * Set 1) `language` in `localStorage`, and 2) the option in the language select menu
+ * @param {string} lang the chosen language
+ */
 function setLanguagePreference(lang) {
   localStorage.setItem('language', lang);
-  document.querySelector(`[value="${lang}"]`).selected = true; // select the right lang option
+  document.querySelector(`[value="${lang}"]`).selected = true; // select the right lang option in language select menu
 }
 
-async function fetchLanguageData(lang) {
-  const response = await fetch(`assets/lang/${lang}.json`);
-  return response.json();
-}
-
-function updateContentFromLang(lang, langData) {
+/**
+ * Updates all text in the webpage to the selected language (see [`assets/lang/`](../lang/) for translations)
+ * @param {string} lang the chosen language
+ */
+async function updateContentFromLang(lang) {
   document.documentElement.setAttribute("lang", lang); // set <html> "lang" attribute
+
+  // fetch language translations
+  const response = await fetch(`assets/lang/${lang}.json`);
+  const langData = response.json();
+
+  // insert translations in the webpage
   document.querySelectorAll('[data-lang]').forEach((element) => {
     const key = element.getAttribute('data-lang');
     element.innerHTML = langData[key];
   });
 }
-async function changeLanguage(lang) {
+
+/**
+ * sets the webpage to the selected language (see [`assets/lang/`](../lang/) for translations)
+ * @param {string} lang the chosen language
+ */
+async function setLanguage(lang) {
   setLanguagePreference(lang);
-  const langData = await fetchLanguageData(lang);
-  updateContentFromLang(lang, langData);
+  await updateContentFromLang(lang);
 }
 
-// set language on page load ("fr" by default)
-window.addEventListener('DOMContentLoaded', () => {
+// set language on page load ("fr" for French by default)
+window.addEventListener('DOMContentLoaded', async () => {
   const preferredLang = localStorage.getItem("language") || "fr";
-  changeLanguage(preferredLang);
+  await setLanguage(preferredLang);
 });
 
-// listen to language change
-langSelectEl.addEventListener('change', (e) => changeLanguage(e.target.value))
+langSelectMenu.addEventListener('change', async (e) => await setLanguage(e.target.value));

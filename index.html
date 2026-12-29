@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +14,7 @@
   </header>
 
   <main>
-    <div class="start-menu">
+    <section class="start-menu">
       <p data-lang="start-choose"></p>
       <div class="select-group">
         <label for="start-surah" data-lang="start-start"></label>
@@ -28,10 +28,10 @@
           <!-- list of all surahs here -->
         </select>
       </div>
-      <button id="start-submit-btn" data-lang="submit-btn" class="btn"></button>
-    </div>
+      <button id="start-btn" data-lang="submit-btn" class="btn"></button>
+    </section>
     
-    <div class="quiz hidden">
+    <section class="quiz hidden">
       <div>
         <span data-lang="surah"></span> <span id="quiz-count"><!-- quiz count here --></span>
         - Score = <span id="quiz-score"><!-- quiz count here --></span>
@@ -55,9 +55,9 @@
 
       <button id="quiz-submit-btn" data-lang="submit-btn" class="btn"></button>
       <button id="quiz-next-btn" data-lang="next-btn" class="btn"></button>
-    </div>
+    </section>
     
-    <div class="results hidden">
+    <section class="results hidden">
       <p>
         <span data-lang="final-score"></span> <span id="final-score"><!-- final score here --></span>
       </p>
@@ -66,7 +66,7 @@
         <ul id="results-mistakes-list"><!-- mistakes here --></ul>
       </div>
       <button id="restart-btn" data-lang="restart" class="btn">Recommencer</button>
-    </div>
+    </section>
   </main>
 
   <footer>
@@ -77,7 +77,7 @@
     </select>
   </footer>
 
-  <script src="./assets/scripts/index.js" type="module"></script>
   <script src="./assets/scripts/lang.js" type="module"></script>
+  <script src="./assets/scripts/quiz.js" type="module"></script>
 </body>
 </html>

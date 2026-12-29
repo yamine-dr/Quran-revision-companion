@@ -5,7 +5,7 @@ import { allChapters, getChaptersShuffled } from './QuranChapters.js';
 const startMenu = document.querySelector('.start-menu');
 const startChapterSelect = document.getElementById('start-surah');
 const endChapterSelect = document.getElementById('end-surah');
-const startSubmitBtn = document.getElementById('start-submit-btn');
+const startBtn = document.getElementById('start-btn');
 
 // quiz menu
 const quizMenu = document.querySelector('.quiz');
@@ -42,14 +42,14 @@ function hide(element) { element.classList.add("hidden"); }
 function show(element) { element.classList.remove("hidden"); }
 
 /** @param {HTMLElement} element */
-function renderScore(element) { element.textContent = `${quizScore}/${quizChaptersShuffled.length}`; }
+function renderScore(element = quizScoreEl) { element.textContent = `${quizScore}/${quizChaptersShuffled.length}`; }
 
 function handleAnswerSubmit() {
   const isRightAnswer = Number(answerInput.value) === quizCurrentChapter.index;
   if (isRightAnswer) {
     answerInput.classList.add('bg-green');
     quizScore++;
-    renderScore(quizScoreEl);
+    renderScore();
   } else {
     answerInput.classList.add('bg-red');
     
@@ -95,7 +95,7 @@ function renderNextChapter() {
     quizCounter++;
     // render quiz count, score, and chapter name in the HTML page
     quizCountEl.textContent = `${quizCounter}/${quizChaptersShuffled.length}`;
-    renderScore(quizScoreEl);
+    renderScore();
     chapterNameSpan.textContent = quizCurrentChapter.name;
   }
 }
@@ -106,12 +106,12 @@ function startQuiz() {
   renderNextChapter();
 }
 
-// initialize start menu
+// initialize start menu: render chapter select options
 const chaptersOptionsHTML = allChapters.map(({ name, index }) => `<option value='${index}'>${index} - ${name}</option>`).join('\n');
 startChapterSelect.innerHTML = endChapterSelect.innerHTML = chaptersOptionsHTML;
 
-/* --- BUTTONS CLICK EVENT LISTENERS --- */
-startSubmitBtn.addEventListener('click', () => {
+/* --- EVENT LISTENERS --- */
+startBtn.addEventListener('click', () => {
   startChapter = allChapters.find(({ index }) => index === Number(startChapterSelect.value));
   endChapter = allChapters.find(({ index }) => index === Number(endChapterSelect.value));
   if (startChapter.index >= endChapter.index) alert('start surah must be before end surah'); // TODO: translate alert
