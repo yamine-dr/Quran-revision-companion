@@ -9,19 +9,22 @@ function setLanguagePreference(lang) {
   document.querySelector(`[value="${lang}"]`).selected = true; // select the right lang option in language select menu
 }
 
+/** fetches language translations from [`assets/lang/`](../lang/)
+ * @param {string} lang the chosen language
+ */
+async function fetchLanguageTranslations(lang) {
+  const response = await fetch(`assets/lang/${lang}.json`);
+  return response.json();
+}
+
 /**
  * Updates all text in the webpage to the selected language (see [`assets/lang/`](../lang/) for translations)
  * @param {string} lang the chosen language
+ * @param {string} langData the language translation data
  */
-async function updateContentFromLang(lang) {
+function updateContentFromLang(lang, langData) {
   document.documentElement.setAttribute("lang", lang); // set <html> "lang" attribute
-
-  // fetch language translations
-  const response = await fetch(`assets/lang/${lang}.json`);
-  const langData = response.json();
-
-  // insert translations in the webpage
-  document.querySelectorAll('[data-lang]').forEach((element) => {
+  document.querySelectorAll('[data-lang]').forEach((element) => { // insert translations in the webpage
     const key = element.getAttribute('data-lang');
     element.innerHTML = langData[key];
   });
@@ -33,13 +36,14 @@ async function updateContentFromLang(lang) {
  */
 async function setLanguage(lang) {
   setLanguagePreference(lang);
-  await updateContentFromLang(lang);
+  const langData = await fetchLanguageTranslations(lang);
+  updateContentFromLang(lang, langData);
 }
 
-// set language on page load ("fr" for French by default)
-window.addEventListener('DOMContentLoaded', async () => {
+// set language on page load ("fr" by default for French)
+window.addEventListener('DOMContentLoaded', () => {
   const preferredLang = localStorage.getItem("language") || "fr";
-  await setLanguage(preferredLang);
+  setLanguage(preferredLang);
 });
 
-langSelectMenu.addEventListener('change', async (e) => await setLanguage(e.target.value));
+langSelectMenu.addEventListener('change', (e) => setLanguage(e.target.value));
